@@ -1,0 +1,8 @@
+ds/build/
+ds/*.elf
+ds/*.nds
+ds/*.map
+render
+*.wav
+*.gba
+!host/test.gba

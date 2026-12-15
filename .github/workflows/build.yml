@@ -1,0 +1,34 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  host-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the PC renderer
+        run: gcc -O2 -Wall -o render host/render.c core/*.c -lm
+      - name: Test ROM is reproducible
+        run: |
+          python3 tools/make_test_rom.py /tmp/test.gba
+          cmp /tmp/test.gba host/test.gba
+      - name: Scan and render the test ROM
+        run: |
+          ./render host/test.gba | tee scan.txt
+          grep -q "songs=4" scan.txt
+          grep -q "mode=0094c800" scan.txt
+          ./render host/test.gba 0 5 /tmp/t0.wav
+
+  nds:
+    runs-on: ubuntu-24.04
+    container: devkitpro/devkitarm:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make -C ds
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gbabgm-nds
+          path: ds/gbabgm.nds
