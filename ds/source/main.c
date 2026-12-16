@@ -640,7 +640,6 @@ int main(void)
 
     mm_ds_system sys;
     memset(&sys, 0, sizeof(sys));
-    sys.fifo_channel = FIFO_MAXMOD;
     mmInit(&sys);
 
     /* sample cache: as large as possible */
