@@ -3,6 +3,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   host-test:
     runs-on: ubuntu-24.04
@@ -32,3 +35,8 @@ jobs:
         with:
           name: gbabgm-nds
           path: ds/gbabgm.nds
+      - name: Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ds/gbabgm.nds
